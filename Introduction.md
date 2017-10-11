@@ -4,9 +4,8 @@ Welcome to the R wiki!
 
 The R System is divided into 2 parts:
 
-1. The "Base" that is downloadable online.
+1. The "Base" that is downloadable online - contains the fundamental functions and required to run R.
 2. Everything else.
-
 
 One of the drawbacks of R is that Objects myst generally be stored in Physical Memory.
 
@@ -23,3 +22,39 @@ Cmd - D to change the working dir.
 source(“filename.R”) to load a file into the R env.
 ```
 
+### Assignment operator
+
+`<-` is the assignment operator in R.
+```R
+x <- 1
+print(x)
+
+y <- 1:20
+y
+
+# print(x) (explicit-printing)
+# x        (auto-printing)
+```
+Output:
+```
+> x
+> [1] 1
+> y
+> [1]  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 
+> [16] 16 17 18 19 20
+```
+Note that R considers the variables i.e x as a **vector**, and output shows that its **first element i.e. [1]** is 1. In case of Y, it is a vector of 20 elements.
+
+### Datatypes - R Objects and Attributes
+
+**Everything in R is an Object**
+
+5 basic "atomic" classes of objects:
+
+1. character
+2. numeric
+3. integer
+4. complex
+5. logical (true/false)
+
+Most basic is the **vector** - which can only contain objects of the same class. Though a **list** which is represented as a vector, can contain objects of different classes. Empty vectors can be created with the `vector()` function.
