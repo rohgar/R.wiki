@@ -49,12 +49,28 @@ Note that R considers the variables i.e x as a **vector**, and output shows that
 
 **Everything in R is an Object**
 
-5 basic "atomic" classes of objects:
+* 5 basic "atomic" classes of objects:
+    1. character
+    2. numeric
+    3. integer
+    4. complex
+    5. logical (true/false)
+* Most basic is the **vector** - which can only contain objects of the same class. Though a **list** which is represented as a vector, can contain objects of different classes. Empty vectors can be created with the `vector()` function.
+* Numbers in R are treated as numeric objects (with double precision)
+* Explicit integers need to be specified using the `L` suffix. 
+```
+1 is a number. 1L is an int.
+```
+* `Inf` is infinity.
+* `NaN` is "not a number".
 
-1. character
-2. numeric
-3. integer
-4. complex
-5. logical (true/false)
+**Attributes**
 
-Most basic is the **vector** - which can only contain objects of the same class. Though a **list** which is represented as a vector, can contain objects of different classes. Empty vectors can be created with the `vector()` function.
+R Objects can have attributes:
+* names, dimnames (dimension names)
+* dimensions
+* class of the object
+* length of the object
+* user defined attributes
+
+These can be accessed using `attributes()`.
