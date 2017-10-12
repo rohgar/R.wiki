@@ -74,3 +74,27 @@ R Objects can have attributes:
 * user defined attributes
 
 These can be accessed using `attributes()`.
+
+### Vectors
+
+* Can be created using the `vector()` or the `c()` function. (c stands for catenate)
+Eg. 
+```R
+# using c()
+x <- c(0.5, 0.6)     # numeric
+x <- c(TRUE, FALSE)  # logical
+x <- c(T, F)         # logical
+x <- c("a", "b", "c) # character
+x <- 1:20            # integer
+x <- c(1+3i)         # complex
+
+# using vector function
+x <- vector( "numeric", length = 10) # x is a vector of 10 elements with default value 0
+```
+
+#### Mixing objects
+```R
+y <- c(1.7, "a")      # Common denominator is character here, so R treats this as a character vector.
+y <- c(TRUE, 2)       # In R TRUE/FALSE is also 1/0. So R treates this as numeric vector
+y <- c("a", FALSE)    # Common denominator is character here, so R treats this as a character vector.
+```
