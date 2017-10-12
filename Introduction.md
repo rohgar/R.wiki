@@ -92,9 +92,23 @@ x <- c(1+3i)         # complex
 x <- vector( "numeric", length = 10) # x is a vector of 10 elements with default value 0
 ```
 
-#### Mixing objects
+#### Mixing objects (implicit coercion)
+In this case, **coercion** occurs so that every element in the vector is of the **same** class.
 ```R
 y <- c(1.7, "a")      # Common denominator is character here, so R treats this as a character vector.
 y <- c(TRUE, 2)       # In R TRUE/FALSE is also 1/0. So R treates this as numeric vector
 y <- c("a", FALSE)    # Common denominator is character here, so R treats this as a character vector.
+```
+#### Explicit coercion
+Can be done using the below methods. Only works if coercion is possible, else returns NA.
+```R
+as.numeric(y)
+as.logical(y)
+as.character(y)
+```
+
+### Lists
+
+```R
+x <- list(1, "a", TRUE, 1 + 4i)
 ```
