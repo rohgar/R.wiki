@@ -1,6 +1,6 @@
 Welcome to the R wiki!
 
-## Introduction
+# Introduction
 
 The R System is divided into 2 parts:
 
@@ -100,7 +100,7 @@ y <- c(TRUE, 2)       # In R TRUE/FALSE is also 1/0. So R treates this as numeri
 y <- c("a", FALSE)    # Common denominator is character here, so R treats this as a character vector.
 ```
 #### Explicit coercion
-Can be done using the below methods. Only works if coercion is possible, else returns NA.
+Can be done using the below methods. Only works if coercion is possible, else returns NA in place of all the elements.
 ```R
 as.numeric(y)
 as.logical(y)
@@ -112,3 +112,52 @@ as.character(y)
 ```R
 x <- list(1, "a", TRUE, 1 + 4i)
 ```
+Output:
+```
+> x
+[[1]]
+[1] 1
+
+[[2]]
+[1] "a"
+
+[[3]]
+[1] TRUE
+
+[[4]]
+[1] 1+4i
+```
+Note that since every elements are different, R prints each element with a double bracket.
+
+### Matrices
+These are nothing but special vectors that can be created using the `matrix(nrow, ncol)` method. They are constructed column wise, i.e. when the entries are specified the columns are filled to fill the matrix.
+```R
+m <- matrix(nrow = 2, ncol = 3) # initializes a 2 x 3 matrix with elements initialized to NA
+m <- matrix(1:6, nrow = 2, ncol = 3)
+```
+Dimensions of a matrix m can be found by using the `dim(m)` function. The full list of attributes (like dimensions, etc) of the matrix m can be obtained by using `attributes(m)` function.
+
+Another way of creating matrix is to create a vector and then to assign dimensions vector to it:
+```R
+x <- 1:10
+dim(x) <- c(2, 5)
+```
+
+Yet another way is to bind columns or rows:
+```R
+x <- 1:3
+y <- 10:12
+
+cbind(x, y)
+# 1 10
+# 2 11
+# 3 12
+
+rbind(x, y)
+# 1   2   3
+# 10  11  12
+```
+
+### Factors
+
+### Missing Values
