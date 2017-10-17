@@ -159,5 +159,8 @@ rbind(x, y)
 ```
 
 ### Factors
+Factors are special **integer vectors** where each integer has a label. It is used to represent categorical data. It can be ordered or unordered. 
+
+Example of Unordered would be values 1 and 2 represented by labels Male and Female. Ordered would be Low, Medium, High labels representing 1, 2, 3.
 
 ### Missing Values
