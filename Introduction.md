@@ -189,4 +189,24 @@ attr(,"levels")
 [1] "no"  "yes"
 ```
 
+R gives an integer order based on the alphabetic order of the elements. Eg. In yes/no, n comes before y. So no is 1, yes is 2. If we want to specify the order explicitly we can do so:
+
+```R
+> x <- factor(c("yes", "no", "yes", "yes", "no"), levels=c("yes", "no"))
+
+> x
+[1] yes no  yes yes no 
+Levels: yes no
+
+> attributes(x)
+$levels
+[1] "yes" "no" 
+$class
+[1] "factor"
+
+> unclass(x)
+[1] 1 2 1 1 2
+attr(,"levels")
+[1] "yes" "no" 
+```
 ### Missing Values
