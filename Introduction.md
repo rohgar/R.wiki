@@ -161,6 +161,32 @@ rbind(x, y)
 ### Factors
 Factors are special **integer vectors** where each integer has a label. It is used to represent categorical data. It can be ordered or unordered. 
 
-Example of Unordered would be values 1 and 2 represented by labels Male and Female. Ordered would be Low, Medium, High labels representing 1, 2, 3.
+Example of Unordered would be a factor created using labels Male and Female. Example of an Ordered factor would be a factor created using Low, Medium, High labels. Internally R will use integers to store these labels. Thus the factor is actually an integer vector. The integer values can be found using the `unclass()` function in R.
+
+Eg.:
+```R
+# Unordered
+> x <- factor(c("yes", "no", "yes", "yes", "no"))
+
+> x
+[1] yes no  yes yes no 
+Levels: no yes
+
+> table(x)
+x
+ no yes 
+  2   3 
+
+> attributes(x)
+$levels
+[1] "no"  "yes"
+$class
+[1] "factor"
+
+> unclass(x)
+[1] 2 1 2 2 1
+attr(,"levels")
+[1] "no"  "yes"
+```
 
 ### Missing Values
