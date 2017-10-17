@@ -227,3 +227,92 @@ Denoted by `NA` or `NaN` for undefined math operations.
 > is.nan(x)
 [1] FALSE FALSE FALSE  TRUE FALSE
 ```
+
+
+### Data Frames
+
+* Used to store tabular data. 
+* Each element is a "column", and each column consists of "rows".
+* Matrices have every element of the same class. Dataframes can store different class objects in different columns.
+* Created using `read.table()`, `read.csv()` OR the `data.frame()` function directly.
+* Can be converted to a matrix by calling `data.matrix()` - **coercion** occurs, so data will change.
+* Hav a special attribute called `row.names`.
+
+```R
+> x <- data.frame( foo = 1:4, bar = c(T, F, T, T) )
+
+> x
+  foo   bar
+1   1  TRUE
+2   2 FALSE
+3   3  TRUE
+4   4  TRUE
+
+> attributes(x)
+$names
+[1] "foo" "bar"
+$row.names
+[1] 1 2 3 4
+$class
+[1] "data.frame"
+
+> nrow(x)
+[1] 4
+
+> ncol(x)
+[1] 2
+```
+
+### Names
+
+R objects can have names - useful for writing readble code.
+
+Vector:
+
+```R
+> x <- 1:3
+
+> names(x)
+NULL
+
+> names(x) <- c("foo", "bar", "norf")
+
+> x
+ foo  bar norf 
+   1    2    3 
+
+> names(x)
+[1] "foo"  "bar"  "norf"
+```
+
+List:
+
+```R
+> x <- list( a=1, b=2, c=3 )
+> x
+$a
+[1] 1
+
+$b
+[1] 2
+
+$c
+[1] 3
+```
+
+Matrix:
+
+```R
+> m <- matrix( 1:4, nrow = 2, ncol = 2)
+
+> m
+     [,1] [,2]
+[1,]    1    3
+[2,]    2    4
+> dimnames(m) <- list(c("a", "b"), c("x", "y"))
+
+> m
+  x y
+a 1 3
+b 2 4
+```
