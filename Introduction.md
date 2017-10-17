@@ -210,3 +210,20 @@ attr(,"levels")
 [1] "yes" "no" 
 ```
 ### Missing Values
+
+Denoted by `NA` or `NaN` for undefined math operations.
+
+* `is.na()`
+* `is.nan()`
+* `NA` values have a class, so there are integer-NA, character-NA, etc.
+* `NaN` valye is also `NA` but converse is not true.
+
+```R
+> x <- c(NA, 3, 8, NaN, 9)
+
+> is.na(x)
+[1]  TRUE FALSE FALSE  TRUE FALSE
+
+> is.nan(x)
+[1] FALSE FALSE FALSE  TRUE FALSE
+```
